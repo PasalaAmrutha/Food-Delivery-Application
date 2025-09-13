@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+ 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+	body {
+	  height: 100%;
+	  margin: 0;
+	  font-family: 'Poppins', sans-serif;
+	  background: linear-gradient(180deg, #f3f6fc 0%, #e9edf5 100%);
+	  color: #2c3e50;
+	}
+
+	
+
+
+    /* Navbar */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #6657ff !important;
+    }
+    .nav-link {
+      color: #444 !important;
+    }
+
+    /* Header */
+    .dashboard-header {
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .dashboard-header h2 {
+      font-weight: 700;
+      color: #4b4bbf;
+    }
+    .dashboard-header p {
+      color: #6c7a91;
+    }
+
+    /* Cards grid */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .admin-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .admin-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .admin-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b5cff, #8a6dff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      margin: 0 auto 1rem;
+    }
+
+    .admin-card h5 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #2d3748;
+    }
+
+    .admin-card p {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-custom {
+      background: linear-gradient(135deg, #6b5cff, #8a6dff);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 1.5rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .btn-custom:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/admin}"> <i class="bi bi-shop fs-4"></i> FoodDelivery</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <!-- Logout link instead of Admin -->
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/admin/logout}"><i class="fa fa-sign-out-alt"></i> Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Header -->
+  <div class="container dashboard-header">
+    <h2>Admin Dashboard</h2>
+    <p>Manage your restaurant and menu items efficiently</p>
+  </div>
+
+  <!-- Cards -->
+  <div class="container admin-grid">
+    <div class="admin-card">
+      <div class="admin-icon"><i class="fa fa-plus"></i></div>
+      <h5>Add New Restaurant</h5>
+      <p>Create a new restaurant entry with all necessary details and information</p>
+	 <a class="btn btn-primary" th:href="@{/restaurants/new}">Open</a>
+
+    </div>
+    <div class="admin-card">
+      <div class="admin-icon"><i class="fa fa-store"></i></div>
+      <h5>View All Restaurants</h5>
+      <p>Browse, update or delete existing restaurants in your system</p>
+	<a class="btn btn-outline-primary" th:href="@{/restaurants/list}">Open</a>
+
+    </div>
+    <div class="admin-card">
+      <div class="admin-icon"><i class="fa fa-utensils"></i></div>
+      <h5>Add Menu Item</h5>
+      <p>Create new delicious menu items for your restaurants</p>
+	<a class="btn btn-primary" th:href="@{/menu/new}">Open</a>
+
+    </div>
+    <div class="admin-card">
+      <div class="admin-icon"><i class="fa fa-list"></i></div>
+      <h5>View All Menu Items</h5>
+      <p>Browse, update or delete menu items in your system</p>
+	<a class="btn btn-outline-primary" th:href="@{/menu/list}">Open</a>
+
+    </div>
+      <div class="admin-card">
+      <div class="admin-icon"><i class="fa fa-inr"></i></div>
+  <h5>Payment Details</h5>
+  <p>View COD payment orders and update their status</p>
+  <a class="btn btn-primary" th:href="@{/payments}">Open</a>
+</div>
+
+<div class="admin-card">
+<div class="admin-icon"><i class="fas fa-shipping-fast"></i></div>
+  <h5>Assign Delivery Boy</h5>
+  <p> Add delivery boy details and assign delivery boys to orders</p>
+  <a class="btn btn-primary mb-2 d-block" th:href="@{/delivery-boys/new}">Add Delivery Boy</a>
+  <a class="btn btn-outline-primary d-block" th:href="@{/delivery-boys/assign}">Assign Delivery Boy to Order</a>
+</div>
+
+<div class="admin-card">
+<div class="admin-icon"><i class="fas fa-shipping-fast"></i></div>
+  <h5>Cancelled Orders</h5>
+  <p> Add delivery boy details and assign delivery boys to orders</p>
+  <a th:href="@{/admin/orders/cancelled}" class="btn btn-primary">Go to Cancelled Orders</a>
+</div>
+
+
+      
+    </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
